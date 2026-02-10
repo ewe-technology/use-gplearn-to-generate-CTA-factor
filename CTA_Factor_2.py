@@ -27,7 +27,7 @@ import datetime
 
 
 def setup_logger(name, log_file, level):
-    """To setup as many loggers as you want. """
+    """To setup as many loggers as you want."""
 
     formatter = logging.Formatter('%(asctime)s:%(name)s:%(levelname)s:%(message)s')
 
