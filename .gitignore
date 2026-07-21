@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# generated feature store
+*_Kline_FE.h5
+*_test_data_FE.h5
