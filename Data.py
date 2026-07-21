@@ -5,6 +5,8 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import math
 
+from bn_paths import kline_hdf_path, metrics_hdf_path
+
 
 class DataLoader:
 
@@ -14,13 +16,13 @@ class DataLoader:
     def load_data(self, Symb):
 
         # 数据集
-        df_kline = pd.read_hdf('/Users/austin/BN_hdf_Kline/' + Symb + '/' + f'BN_Perp_{Symb}_1min_OHLCV_2022_202510.h5', key="df", mode="r")
+        df_kline = pd.read_hdf(kline_hdf_path(Symb), key="df", mode="r")
         df_kline = pd.DataFrame(df_kline)
         df_kline = (df_kline.resample('30min').agg({'open': 'first', 'high': 'max', 'low': 'min', 'close': 'last', 'volume': 'sum', 'quote_volume': 'sum', 'taker_buy_volume': 'sum', 'taker_buy_quote_volume': 'sum'}))
         df_kline.rename(columns={f'close': "Close", f'high': "High", f'low': "Low", f'open': "Open", f'volume': "Volume"}, inplace=True)
        # df_kline.drop(['open_time', 'ignore'], axis=1, inplace=True)
 
-        df_metrics = pd.read_hdf('/Users/austin/BN_hdf_Metrics/' + Symb + '/' + f'BN_Perp_{Symb}_5min_Metrics_2022_202510.h5',key="df", mode="r")
+        df_metrics = pd.read_hdf(metrics_hdf_path(Symb), key="df", mode="r")
         df_metrics = pd.DataFrame(df_metrics)
         df_metrics = df_metrics.drop('symbol', axis=1)
 

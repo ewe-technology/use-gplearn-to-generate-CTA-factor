@@ -21,6 +21,8 @@ import seaborn as sns
 
 from factors import *
 
+from bn_paths import kline_hdf_path, metrics_hdf_path, START_DATE_PICKLE
+
 # from weasyprint import HTML
 #
 # HTML('ETHUSDT_GLSR_Performance_report.html').write_pdf('ETHUSDT_GLSR_Performance_report.pdf')
@@ -67,7 +69,7 @@ class Backtesting_CTA_MF():
 
     def __init__(self, side):
 
-        with open(save_ + 'BN_Perp_Start_Date_2022_202510.pickle', 'rb') as f:
+        with open(START_DATE_PICKLE, 'rb') as f:
             self.startDate = pickle.load(f)
 
         list_dir_ = sorted(os.listdir(base_url))
@@ -623,11 +625,11 @@ class Backtesting_CTA_MF():
 
                     if self.df_kline[Symb] is None:
 
-                        df_kline = pd.read_hdf('/Users/austin/BN_hdf_Kline/' + Symb + '/' + f'BN_Perp_{Symb}_1min_OHLCV_2022_202510.h5',key="df", mode="r")
+                        df_kline = pd.read_hdf(kline_hdf_path(Symb), key="df", mode="r")
                        # df_kline = df_kline.apply(pd.to_numeric)
                         self.df_kline[Symb] = df_kline
 
-                        df_metrics = pd.read_hdf('/Users/austin/BN_hdf_Metrics/' + Symb + '/' + f'BN_Perp_{Symb}_5min_Metrics_2022_202510.h5',key="df", mode="r")
+                        df_metrics = pd.read_hdf(metrics_hdf_path(Symb), key="df", mode="r")
                        # df_kline = df_kline.apply(pd.to_numeric)
                         self.df_metrics[Symb] = df_metrics
 
