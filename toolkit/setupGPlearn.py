@@ -32,8 +32,8 @@ def my_gplearn(function_set, score_func_basic, pop_num=100, gen_num=10, tour_num
 
     return SymbolicRegressor(population_size=pop_num,  # 每一代公式群体中的公式数量 500，100
                               generations=gen_num,  # 公式进化的世代数量 10，3
-                             # metric=metric,  # 适应度指标，这里是前述定义的通过 大于0做多，小于0做空的 累积净值/最大回撤 的评判函数
-                             metric='pearson',
+                             metric=metric,  # 适应度指标，这里是前述定义的通过 大于0做多，小于0做空的 累积净值/最大回撤 的评判函数
+                             # metric='pearson',
                               tournament_size=tour_num,  # 在每一代公式中选中tournament的规模，对适应度最高的公式进行变异或繁殖 50
                               function_set=function_set, 
                               const_range=(-1.0, 1.0),  # 公式中包含的常数范围

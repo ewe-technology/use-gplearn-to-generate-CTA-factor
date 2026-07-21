@@ -60,7 +60,6 @@ if __name__ == '__main__':
     md.out_stats.to_clipboard()
     print(md.out_stats)
     md.plot_(comm=comm, show_bool=True)
-    bt.fees_factor
     out_stats, holding_infos, trading_details = md.get_results()
     md.save_results(file_name=comm)
     
