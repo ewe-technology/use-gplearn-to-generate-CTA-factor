@@ -21,7 +21,7 @@ import seaborn as sns
 
 from factors import *
 
-from bn_paths import kline_hdf_path, metrics_hdf_path, START_DATE_PICKLE
+from bn_paths import kline_hdf_path, metrics_hdf_path, list_symbols, START_DATE_PICKLE
 
 # from weasyprint import HTML
 #
@@ -33,7 +33,7 @@ pd.set_option('display.max_columns', None)
 save_ = f'/Users/austin/'
 base_url = '/Users/austin/BN_Kline/1min/'
 
-save_output = '/Users/austin/Factor_Mining/HTML_Output/'
+save_output = os.environ.get('FACTOR_OUTPUT_DIR', '/Users/austin/Factor_Mining/HTML_Output/')
 
 def setup_logger(name, log_file, level):
     """To setup as many loggers as you want"""
@@ -72,8 +72,7 @@ class Backtesting_CTA_MF():
         with open(START_DATE_PICKLE, 'rb') as f:
             self.startDate = pickle.load(f)
 
-        list_dir_ = sorted(os.listdir(base_url))
-        self.list_dir_ = list_dir_[2:]
+        self.list_dir_ = list_symbols()
 
         # with open(save_ + 'BN_Select_Tkr.pickle', 'rb') as f:
         #     self.list_dir_ = pickle.load(f)
@@ -85,16 +84,16 @@ class Backtesting_CTA_MF():
         self.calib_end = self.bt_start
         self.calib_start = self.calib_end - dt.timedelta(days=120)
         self.df_kline = {}
-        for symb in self.list_dir_[1:]:
+        for symb in self.list_dir_:
             self.df_kline[symb] = None
         self.df_metrics = {}
-        for symb in self.list_dir_[1:]:
+        for symb in self.list_dir_:
             self.df_metrics[symb] = None
         self.df_oi_kline = {}
-        for symb in self.list_dir_[1:]:
+        for symb in self.list_dir_:
             self.df_oi_kline[symb] = None
         self.df_glsr_kline = {}
-        for symb in self.list_dir_[1:]:
+        for symb in self.list_dir_:
             self.df_glsr_kline[symb] = None
 
 
@@ -125,13 +124,13 @@ class Backtesting_CTA_MF():
 
     def _init(self):
 
-        for symb in self.list_dir_[1:]:
+        for symb in self.list_dir_:
             self.df_kline[symb] = None
-        for symb in self.list_dir_[1:]:
+        for symb in self.list_dir_:
             self.df_metrics[symb] = None
-        for symb in self.list_dir_[1:]:
+        for symb in self.list_dir_:
             self.df_oi_kline[symb] = None
-        for symb in self.list_dir_[1:]:
+        for symb in self.list_dir_:
             self.df_glsr_kline[symb] = None
 
         self.calib_best_params_pnl = pd.DataFrame()
